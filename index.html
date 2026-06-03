@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZaoXiang Furniture — Китайская фабрика мебели | Прямые поставки в Казахстан</title>
+  <meta name="description" content="Foshan ZaoXiang Furniture — производство мягкой, корпусной, офисной и гостиничной мебели. Прямые поставки из Китая в Алматы и Казахстан. OEM/ODM.">
+  <style>
+    :root {
+      --primary: #1a1a2e;
+      --accent: #f0b429;
+      --accent-hover: #d49f1f;
+      --text: #333;
+      --text-light: #666;
+      --bg: #fff;
+      --bg-alt: #f5f5f5;
+      --border: #e0e0e0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background: var(--bg);
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(26,26,46,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo { font-size: 22px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 0.5px; }
+    .logo span { color: var(--accent); }
+    .nav { display: flex; gap: 28px; align-items: center; }
+    .nav a { color: #ccc; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav a:hover { color: var(--accent); }
+    .nav .btn-nav {
+      background: var(--accent); color: var(--primary); padding: 8px 20px;
+      border-radius: 6px; font-weight: 600; font-size: 13px;
+    }
+    .nav .btn-nav:hover { background: var(--accent-hover); color: var(--primary); }
+    .lang-switch { color: #888; font-size: 12px; margin-left: 12px; }
+
+    /* Mobile menu */
+    .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 28px; cursor: pointer; }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 160px 0 100px;
+      background: linear-gradient(135deg, var(--primary) 0%, #16213e 50%, #0f3460 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -50%; right: -20%; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(240,180,41,0.08) 0%, transparent 70%);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero h1 { font-size: 44px; font-weight: 800; line-height: 1.2; margin-bottom: 20px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 18px; color: rgba(255,255,255,0.7); max-width: 600px; margin-bottom: 36px; line-height: 1.7; }
+    .hero .cta-group { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: var(--primary); padding: 14px 32px;
+      border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px;
+      transition: all 0.2s;
+    }
+    .hero .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .hero .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); color: #fff; padding: 14px 32px;
+      border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 16px;
+      border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s;
+    }
+    .hero .btn-secondary:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); }
+    .hero-stats { display: flex; gap: 40px; margin-top: 50px; }
+    .hero-stats div { }
+    .hero-stats .num { font-size: 28px; font-weight: 700; color: var(--accent); }
+    .hero-stats .label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 80px 0; }
+    .section-title { text-align: center; margin-bottom: 50px; }
+    .section-title h2 { font-size: 32px; font-weight: 700; color: var(--primary); }
+    .section-title p { color: var(--text-light); margin-top: 8px; font-size: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+    /* ===== PRODUCTS ===== */
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .product-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; transition: all 0.3s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); border-color: var(--accent); }
+    .product-img {
+      height: 200px; background: var(--bg-alt); display: flex; align-items: center; justify-content: center;
+      font-size: 56px; border-bottom: 1px solid var(--border);
+    }
+    .product-body { padding: 24px; }
+    .product-body h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .product-body p { font-size: 14px; color: var(--text-light); line-height: 1.7; }
+    .product-body .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .product-body .tag { background: var(--bg-alt); padding: 4px 10px; border-radius: 4px; font-size: 12px; color: var(--text-light); }
+
+    /* ===== CATEGORY TABS ===== */
+    .categories { background: var(--bg-alt); }
+    .cats { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .cat-btn {
+      padding: 10px 24px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg);
+      cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; color: var(--text);
+    }
+    .cat-btn:hover { border-color: var(--accent); }
+    .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .cat-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .cat-item {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 20px; text-align: center; transition: all 0.2s;
+    }
+    .cat-item:hover { border-color: var(--accent); }
+    .cat-item .icon { font-size: 32px; margin-bottom: 8px; }
+    .cat-item h4 { font-size: 15px; font-weight: 600; }
+
+    /* ===== ADVANTAGES ===== */
+    .advantages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .adv-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 32px 24px; text-align: center; transition: all 0.3s;
+    }
+    .adv-card:hover { border-color: var(--accent); }
+    .adv-card .icon { font-size: 36px; margin-bottom: 16px; }
+    .adv-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .adv-card p { font-size: 14px; color: var(--text-light); }
+
+    /* ===== CONTACT ===== */
+    .contact-section {
+      background: var(--primary); color: #fff;
+    }
+    .contact-section .section-title h2 { color: #fff; }
+    .contact-section .section-title p { color: rgba(255,255,255,0.6); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .contact-info h3 { font-size: 22px; margin-bottom: 16px; }
+    .contact-info p { color: rgba(255,255,255,0.7); margin-bottom: 8px; font-size: 15px; }
+    .contact-info a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .contact-info .big-phone { font-size: 28px; font-weight: 700; color: #fff; margin: 12px 0; display: block; }
+    .contact-info .big-phone a { color: #fff; }
+    .contact-form input, .contact-form textarea {
+      width: 100%; padding: 14px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05); color: #fff; font-size: 15px; margin-bottom: 16px;
+      font-family: inherit; transition: border 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); }
+    .contact-form textarea { height: 120px; resize: vertical; }
+    .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.4); }
+    .contact-form button {
+      width: 100%; padding: 14px; border-radius: 8px; border: none;
+      background: var(--accent); color: var(--primary); font-size: 16px; font-weight: 600;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .contact-form button:hover { background: var(--accent-hover); }
+
+    /* ===== PROCESS ===== */
+    .process { background: var(--bg-alt); }
+    .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .step { text-align: center; position: relative; padding: 24px 16px; }
+    .step .num {
+      width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: var(--accent);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700;
+      margin: 0 auto 16px;
+    }
+    .step h4 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .step p { font-size: 14px; color: var(--text-light); }
+
+    /* ===== FOOTER ===== */
+    footer { background: #111; color: #666; text-align: center; padding: 32px 0; font-size: 13px; border-top: 1px solid #222; }
+    footer a { color: #888; text-decoration: none; }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      width: 56px; height: 56px; border-radius: 50%; background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.4); text-decoration: none; transition: transform 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float svg { width: 28px; height: 28px; fill: #fff; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--primary); flex-direction: column; padding: 20px; gap: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .nav.open { display: flex; }
+      .menu-toggle { display: block; }
+      .hero h1 { font-size: 30px; }
+      .hero-stats { flex-wrap: wrap; gap: 20px; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 769px) {
+      .nav { display: flex !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">ZAO<span>XIANG</span></a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <nav class="nav">
+      <a href="#products">Продукция</a>
+      <a href="#categories">Категории</a      <a href="#advantages">Преимущества</a>
+      <a href="#process">Как мы работаем</a>
+      <a href="#contact" class="btn-nav">Связаться</a>
+      <span class="lang-switch">🇨🇳 中文 · 🇷🇺 Рус</span>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-content">
+    <h1>Прямые поставки мебели<br>из <span>Китая</span> в Казахстан</h1>
+    <p>Мы — производственная фабрика в Фошане. Изготавливаем мягкую, корпусную, офисную и гостиничную мебель. Работаем с дистрибьюторами и дизайн-студиями в Алматы.</p>
+    <div class="cta-group">
+      <a href="https://wa.me/85246937240" class="btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Написать в WhatsApp
+      </a>
+      <a href="#products" class="btn-secondary">Смотреть продукцию →</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="num">100%</div><div class="label">Фабрика, не посредник</div></div>
+      <div><div class="num">4</div><div class="label">Направления продукции</div></div>
+      <div><div class="num">🚢</div><div class="label">FOB / CIF поставки</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <div class="section-title">
+      <h2>Наша продукция</h2>
+      <p>Четыре основных направления. Работаем как по каталогу, так и по индивидуальным проектам.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img">🛋️</div>
+        <div class="product-body">
+          <h3>Мягкая мебель</h3>
+          <p>Диваны, кресла, пуфики, угловые диваны, кресла-реклайнеры. Ткань, экокожа, натуральная кожа. Современный и классический дизайн.</p>
+          <div class="tags"><span class="tag">Ткань</span><span class="tag">Кожа</span><span class="tag">Релайнеры</span><span class="tag">Модульные</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🗄️</div>
+        <div class="product-body">
+          <h3>Корпусная мебель</h3>
+          <p>Шкафы-купе, комоды, ТВ-тумбы, стенки, прихожие, спальные гарнитуры. МДФ, ЛДСП, массив. Различные стили и цветовые решения.</p>
+          <div class="tags"><span class="tag">МДФ</span><span class="tag">ЛДСП</span><span class="tag">Массив</span><span class="tag">Гарнитуры</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">💼</div>
+        <div class="product-body">
+          <h3>Офисная мебель</h3>
+          <p>Столы рабочие и руководителей, кресла офисные, шкафы для документов, стеллажи, мебель для переговорных и ресепшен.</p>
+          <div class="tags"><span class="tag">Эргономика</span><span class="tag">Премиум</span><span class="tag">Бюджет</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🏨</div>
+        <div class="product-body">
+          <h3>Гостиничная мебель</h3>
+          <p>Комплексная мебель для отелей: кровати, тумбы, столы, шкафы, мягкая мебель для лобби. Изготовление по дизайн-проекту.</p>
+          <div class="tags"><span class="tag">FF&E</span><span class="tag">Под ключ</span><span class="tag">По проекту</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="section-title">
+      <h2>Подробная спецификация</h2>
+      <p>Все категории продукции, которые мы производим</p>
+    </div>
+    <div class="cats">
+      <button class="cat-btn active" onclick="switchCat(this, 'all')">Все</button>
+      <button class="cat-btn" onclick="switchCat(this, 'soft')">Мягкая мебель</button>
+      <button class="cat-btn" onclick="switchCat(this, 'case')">Корпусная мебель</button>
+      <button class="cat-btn" onclick="switchCat(this, 'office')">Офисная мебель</button>
+      <button class="cat-btn" onclick="switchCat(this, 'hotel')">Гостиничная мебель</button>
+    </div>
+    <div class="cat-items" id="catItems">
+      <div class="cat-item" data-cat="soft"><div class="icon">🛋️</div><h4>Прямые диваны</h4></div>
+      <div class="cat-item" data-cat="soft"><div class="icon">🛋️</div><h4>Угловые диваны</h4></div>
+      <div class="cat-item" data-cat="soft"><div class="icon">🪑</div><h4>Кресла</h4></div>
+      <div class="cat-item" data-cat="soft"><div class="icon">🪑</div><h4>Кресла-реклайнеры</h4></div>
+      <div class="cat-item" data-cat="soft"><div class="icon">📦</div><h4>Пуфики и банкетки</h4></div>
+      <div class="cat-item" data-cat="case"><div class="icon">🚪</div><h4>Шкафы-купе</h4></div>
+      <div class="cat-item" data-cat="case"><div class="icon">🗄️</div><h4>Комоды</h4></div>
+      <div class="cat-item" data-cat="case"><div class="icon">📺</div><h4>ТВ-тумбы</h4></div>
+      <div class="cat-item" data-cat="case"><div class="icon">📚</div><h4>Стеллажи и витрины</h4></div>
+      <div class="cat-item" data-cat="case"><div class="icon">🛏️</div><h4>Кровати и матрасы</h4></div>
+      <div class="cat-item" data-cat="office"><div class="icon">💻</div><h4>Офисные столы</h4></div>
+      <div class="cat-item" data-cat="office"><div class="icon">🪑</div><h4>Офисные кресла</h4></div>
+      <div class="cat-item" data-cat="office"><div class="icon">🗃️</div><h4>Шкафы для документов</h4></div>
+      <div class="cat-item" data-cat="office"><div class="icon">🔄</div><h4>Стеллажи архивные</h4></div>
+      <div class="cat-item" data-cat="office"><div class="icon">🪟</div><h4>Ресепшен и приёмные</h4></div>
+      <div class="cat-item" data-cat="hotel"><div class="icon">🛏️</div><h4>Гостиничные кровати</h4></div>
+      <div class="cat-item" data-cat="hotel"><div class="icon">🪑</div><h4>Прикроватные тумбы</h4></div>
+      <div class="cat-item" data-cat="hotel"><div class="icon">📋</div><h4>Письменные столы</h4></div>
+      <div class="cat-item" data-cat="hotel"><div class="icon">🛋️</div><h4>Мебель для лобби</h4></div>
+      <div class="cat-item" data-cat="hotel"><div class="icon">🪑</div><h4>Ресторанная мебель</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <div class="container">
+    <div class="section-title">
+      <h2>Почему выбирают ZaoXiang</h2>
+      <p>Работа напрямую с фабрикой — это преимущество, которое чувствуется в цене и качестве</p>
+    </div>
+    <div class="advantages-grid">
+      <div class="adv-card">
+        <div class="icon">🏭</div>
+        <h4>Собственное производство</h4>
+        <p>Находимся в Фошане — мебельной столице Китая. Полный цикл: от раскроя до упаковки.</p>
+      </div>
+      <div class="adv-card">
+        <div class="icon">💰</div>
+        <h4>Цена без посредников</h4>
+        <p>Вы получаете цену фабрики. Никаких наценок торговых представителей.</p>
+      </div>
+      <div class="adv-card">
+        <div class="icon">📐</div>
+        <h4>OEM / ODM / Свой дизайн</h4>
+        <p>Изготовим по вашим чертежам, фото или образцам. Любые размеры и материалы.</p>
+      </div>
+      <div class="adv-card">
+        <div class="icon">📦</div>
+        <h4>Гибкий минимальный заказ</h4>
+        <p>Сборный контейнер — можно комбинировать разные позиции. Идеально для первого заказа.</p>
+      </div>
+      <div class="adv-card">
+        <div class="icon">🌏</div>
+        <h4>Опыт работы с СНГ</h4>
+        <p>Понимаем требования рынка Казахстана. Помогаем с логистикой и документами.</p>
+      </div>
+      <div class="adv-card">
+        <div class="icon">⏱️</div>
+        <h4>Короткие сроки</h4>
+        <p>От утверждения образца до отгрузки — от 20 дней. Срочные заказы рассматриваем индивидуально.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-title">
+      <h2>Как мы работаем</h2>
+      <p>От первого запроса до поставки — прозрачный процесс</p>
+    </div>
+    <div class="process-steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Запрос</h4>
+        <p>Вы отправляете список позиций, фото или чертежи. Мы рассчитываем цену.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Образцы</h4>
+        <p>Изготавливаем и отправляем фото/видео образца. По запросу — физический сэмпл.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Производство</h4>
+        <p>Запускаем партию. Регулярно присылаем фото-отчёты о ходе производства.</p>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <h4>Отгрузка</h4>
+        <p>Организуем доставку: FOB (порт Китая) или CIF (порт/склад в Казахстане).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>Свяжитесь с нами</h2>
+      <p>Готовы ответить на вопросы в течение 2 часов</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Чэнь Тянь</h3>
+        <p style="color: rgba(255,255,255,0.5); font-size: 14px;">Менеджер по экспорту</p>
+        <div class="big-phone"><a href="https://wa.me/85246937240">+852 4693 7240</a></div>
+        <p>WhatsApp / Telegram — предпочтительный способ связи</p>
+        <p style="margin-top: 24px; font-size: 14px; color: rgba(255,255,255,0.5);">
+          Foshan ZaoXiang Furniture Co., Ltd.<br>
+          广东省佛山市<br>
+          Время работы: Пн–Сб 9:00–18:00 (GMT+8)
+        </p>
+        <p style="margin-top: 16px;">
+          <a href="https://wa.me/85246937240" style="display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Написать в WhatsApp
+          </a>
+        </p>
+      </div>
+      <div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся с вами в ближайшее время.'); this.reset();">
+          <input type="text" placeholder="Ваше имя" required>
+          <input type="tel" placeholder="Номер телефона / WhatsApp">
+          <input type="email" placeholder="Email">
+          <textarea placeholder="Опишите, что вас интересует (категория, количество, сроки)"></textarea>
+          <button type="submit">Отправить запрос</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/85246937240" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2026 Foshan ZaoXiang Furniture Co., Ltd. All Rights Reserved.</p>
+    <p style="margin-top: 4px; color: #555;">WhatsApp: <a href="https://wa.me/85246937240">+852 4693 7240</a> | 广东省佛山市</p>
+  </div>
+</footer>
+
+<script>
+function switchCat(btn, cat) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.cat-item').forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = 'block';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
